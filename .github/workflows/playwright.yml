@@ -1,0 +1,68 @@
+name: Playwright tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Monitor the live website every morning (06:00 UTC).
+  schedule:
+    - cron: '0 6 * * *'
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'URL to test (defaults to the live portfolio)'
+        required: false
+        type: string
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+
+  e2e:
+    name: e2e (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, firefox, webkit, mobile-chrome, mobile-safari]
+    env:
+      BASE_URL: ${{ inputs.base_url || 'https://veronika181.github.io/Veronika_portfolio_website.github.io/' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install browser
+        run: |
+          case "${{ matrix.project }}" in
+            firefox) browser=firefox ;;
+            webkit|mobile-safari) browser=webkit ;;
+            *) browser=chromium ;;
+          esac
+          npx playwright install --with-deps "$browser"
+
+      - name: Run tests
+        run: npx playwright test --project=${{ matrix.project }}
+
+      - name: Upload HTML report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ matrix.project }}
+          path: playwright-report/
+          retention-days: 14
