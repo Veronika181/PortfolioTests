@@ -35,7 +35,7 @@ jobs:
       matrix:
         project: [chromium, firefox, webkit, mobile-chrome, mobile-safari]
     env:
-      BASE_URL: ${{ inputs.base_url || 'https://veronika181.github.io/Veronika_portfolio_website.github.io/' }}
+      BASE_URL: ${{ inputs.base_url || 'https://veronika181.github.io/' }}
     steps:
       - uses: actions/checkout@v7
 

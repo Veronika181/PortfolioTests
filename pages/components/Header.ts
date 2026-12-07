@@ -28,8 +28,14 @@ export class Header {
   }
 
   async openMenu(): Promise<void> {
-    await this.menuToggle.click();
-    await expect(this.menuToggle).toHaveAttribute('aria-expanded', 'true');
+    // Under heavy load the click can land before script.js has attached its
+    // handler, so retry the click until the menu reports itself as open.
+    await expect(async () => {
+      if ((await this.menuToggle.getAttribute('aria-expanded')) !== 'true') {
+        await this.menuToggle.click();
+      }
+      await expect(this.menuToggle).toHaveAttribute('aria-expanded', 'true', { timeout: 1_000 });
+    }).toPass();
     await expect(this.menu).toBeVisible();
   }
 
