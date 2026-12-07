@@ -47,15 +47,15 @@ export const linkedRepositories = [
   'Playwright_project',
   '--Calorie-calculator-app--',
   'Weather-app',
-  'Veronika_portfolio_website.github.io',
+  'Veronika181.github.io',
   'Postman-Challenge',
   'API-Postman',
 ] as const;
 
 export const seo = {
   titlePattern: /QA Automation Engineer/,
-  canonical: 'https://veronika181.github.io/Veronika_portfolio_website.github.io/',
-  ogImage: 'https://veronika181.github.io/Veronika_portfolio_website.github.io/images/og-image.jpg',
+  canonical: 'https://veronika181.github.io/',
+  ogImage: 'https://veronika181.github.io/images/og-image.jpg',
 } as const;
 
 /** Hosts that block automated requests (return 999/403 to bots) – their links are checked by format only. */

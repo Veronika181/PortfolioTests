@@ -5,7 +5,7 @@ import { defineConfig, devices } from '@playwright/test';
  * Override with BASE_URL to test a local copy or a preview deployment, e.g.
  *   BASE_URL=http://localhost:8080/ npx playwright test
  */
-const baseURL = process.env.BASE_URL ?? 'https://veronika181.github.io/Veronika_portfolio_website.github.io/';
+const baseURL = process.env.BASE_URL ?? 'https://veronika181.github.io/';
 
 export default defineConfig({
   testDir: './tests',
