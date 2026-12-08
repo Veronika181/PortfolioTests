@@ -5,7 +5,7 @@
 
 export const owner = {
   name: 'Veronika Ondrušová',
-  role: 'QA Automation Engineer',
+  role: 'QA Engineer',
   email: 'veronika.obrtelova@seznam.cz',
   phone: '+420604163329',
   cvFile: 'CV-Veronika-Ondrusova.pdf',
@@ -20,7 +20,7 @@ export const navigation = [
 ] as const;
 
 export const jobs = [
-  { title: 'QA Automation Engineer – O2 IT Services', period: /November 2024 – Present/ },
+  { title: 'QA Engineer – O2 IT Services', period: /November 2024 – Present/ },
   { title: 'QA Manual Specialist – Creditas Bank', period: /December 2023 – March 2024/ },
   { title: 'Clerk – State Land Office CZ', period: /2021/ },
 ] as const;
@@ -30,14 +30,15 @@ export const skills = [
   'Playwright',
   'Java',
   'Page Object Model',
-  'API Testing (Postman)',
-  'CI/CD (Jenkins, GitHub Actions)',
+  'API Testing (REST Assured, Postman, Newman)',
+  'CI/CD (Jenkins, GitHub Actions, Docker)',
+  'Manual Testing & Bug Reporting (JIRA)',
 ] as const;
 
-export const projectCategories = ['Test Automation', 'Web Development', 'APIs & Tools', 'Courses & Education'] as const;
+export const projectCategories = ['Test Automation', 'Web Development', 'API Testing & Tools', 'Courses & Education'] as const;
 
 export const socialLinks = {
-  linkedin: /linkedin\.com\/in\/veronika-obrtelov/,
+  linkedin: /linkedin\.com\/in\/veronika-ondrusova/,
   github: /github\.com\/veronika181/i,
 } as const;
 
@@ -48,12 +49,15 @@ export const linkedRepositories = [
   '--Calorie-calculator-app--',
   'Weather-app',
   'Veronika181.github.io',
-  'Postman-Challenge',
-  'API-Postman',
+  'selenium-java-edalnice',
+  'claude-test-assistant',
+  'k6-performance-tests',
+  'rest-assured-api-tests',
+  'postman-api-tests',
 ] as const;
 
 export const seo = {
-  titlePattern: /QA Automation Engineer/,
+  titlePattern: /QA Engineer/,
   canonical: 'https://veronika181.github.io/',
   ogImage: 'https://veronika181.github.io/images/og-image.jpg',
 } as const;
