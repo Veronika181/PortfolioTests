@@ -5,7 +5,7 @@
 
 export const owner = {
   name: 'Veronika Ondrušová',
-  role: 'QA Automation Engineer',
+  role: 'QA Engineer',
   email: 'veronika.obrtelova@seznam.cz',
   phone: '+420604163329',
   cvFile: 'CV-Veronika-Ondrusova.pdf',
@@ -20,7 +20,7 @@ export const navigation = [
 ] as const;
 
 export const jobs = [
-  { title: 'QA Automation Engineer – O2 IT Services', period: /November 2024 – Present/ },
+  { title: 'QA Engineer – O2 IT Services', period: /November 2024 – Present/ },
   { title: 'QA Manual Specialist – Creditas Bank', period: /December 2023 – March 2024/ },
   { title: 'Clerk – State Land Office CZ', period: /2021/ },
 ] as const;
@@ -53,7 +53,7 @@ export const linkedRepositories = [
 ] as const;
 
 export const seo = {
-  titlePattern: /QA Automation Engineer/,
+  titlePattern: /QA Engineer/,
   canonical: 'https://veronika181.github.io/',
   ogImage: 'https://veronika181.github.io/images/og-image.jpg',
 } as const;
