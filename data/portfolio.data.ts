@@ -31,7 +31,7 @@ export const skills = [
   'Java',
   'Page Object Model',
   'API Testing (REST Assured, Postman, Newman)',
-  'CI/CD (Jenkins, GitHub Actions, GitLab CI, Docker)',
+  'CI/CD (Jenkins, GitHub Actions, Docker)',
   'Manual Testing & Bug Reporting (JIRA)',
 ] as const;
 
