@@ -35,7 +35,14 @@ export const skills = [
   'Manual Testing & Bug Reporting (JIRA)',
 ] as const;
 
-export const projectCategories = ['Test Automation', 'Web Development', 'API Testing & Tools', 'Courses & Education'] as const;
+export const projectCategories = ['Test Automation', 'API Testing & Tools', 'Web Development', 'Courses & Education'] as const;
+
+/** The three projects shown first, in "Featured Highlights". */
+export const featuredProjects = [
+  { title: 'Payment API Tests', repository: 'https://github.com/Veronika181/payment-api-tests' },
+  { title: 'Playwright + TypeScript', repository: 'https://github.com/Veronika181/PortfolioTests' },
+  { title: 'Selenium + Java Framework', repository: 'https://github.com/Veronika181/selenium-java-edalnice' },
+] as const;
 
 export const socialLinks = {
   linkedin: /linkedin\.com\/in\/veronika-ondrusova/,
@@ -48,7 +55,8 @@ export const linkedRepositories = [
   'Playwright_project',
   '--Calorie-calculator-app--',
   'Weather-app',
-  'Veronika181.github.io',
+  'PortfolioTests',
+  'payment-api-tests',
   'selenium-java-edalnice',
   'claude-test-assistant',
   'k6-performance-tests',

@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures/test';
-import { jobs, owner, projectCategories, skills } from '../data/portfolio.data';
+import { jobs, owner, projectCategories, skills, featuredProjects } from '../data/portfolio.data';
 
 test.describe('Content', () => {
   test('CV downloads as a PDF', async ({ page, portfolio, browserName, isMobile }) => {
@@ -52,12 +52,13 @@ test.describe('Content', () => {
     }
   });
 
-  test('"Test Automation Approach" card leads to the approach description', async ({ page, portfolio }) => {
-    await portfolio.featuredCard('Test Automation Approach').getByRole('link', { name: 'Read more' }).click();
-
-    await expect(page).toHaveURL(/#approach$/);
-    await expect(portfolio.approach.getByRole('heading')).toBeInViewport();
-    await expect(portfolio.approach.getByRole('listitem')).not.toHaveCount(0);
+  test('featured highlights point to my own repositories', async ({ portfolio }) => {
+    await expect(portfolio.featuredCards).toHaveCount(featuredProjects.length);
+    for (const project of featuredProjects) {
+      const card = portfolio.featuredCard(project.title);
+      await expect.soft(card, project.title).toBeVisible();
+      await expect.soft(card.getByRole('link', { name: 'View repository' })).toHaveAttribute('href', project.repository);
+    }
   });
 
   test('footer shows the copyright for the current year', async ({ portfolio }) => {
