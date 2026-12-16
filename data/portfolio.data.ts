@@ -22,7 +22,7 @@ export const navigation = [
 export const jobs = [
   { title: 'QA Engineer – O2 IT Services', period: /November 2024 – Present/ },
   { title: 'QA Manual Specialist – Creditas Bank', period: /December 2023 – March 2024/ },
-  { title: 'Clerk – State Land Office CZ', period: /2021/ },
+  { title: 'GIS / Land Office Specialist – State Land Office CZ', period: /2021/ },
 ] as const;
 
 export const skills = [
