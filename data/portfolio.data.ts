@@ -59,7 +59,6 @@ export const linkedRepositories = [
   'payment-api-tests',
   'selenium-java-edalnice',
   'claude-test-assistant',
-  'k6-performance-tests',
   'rest-assured-api-tests',
   'postman-api-tests',
 ] as const;
