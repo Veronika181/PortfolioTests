@@ -2,6 +2,8 @@
 
 [![Playwright tests](https://github.com/Veronika181/PortfolioTests/actions/workflows/playwright.yml/badge.svg)](https://github.com/Veronika181/PortfolioTests/actions/workflows/playwright.yml)
 
+![The portfolio website under test](docs/images/portfolio.png)
+
 End-to-end test suite for my personal portfolio website:
 
 👉 https://veronika181.github.io/
