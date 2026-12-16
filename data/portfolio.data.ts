@@ -30,8 +30,8 @@ export const skills = [
   'Playwright',
   'Java',
   'Page Object Model',
-  'API Testing (REST Assured, Postman, Newman)',
-  'CI/CD (Jenkins, GitHub Actions, Docker)',
+  'API Testing (REST Assured, Postman)',
+  'CI/CD (Jenkins)',
   'Manual Testing & Bug Reporting (JIRA)',
 ] as const;
 
