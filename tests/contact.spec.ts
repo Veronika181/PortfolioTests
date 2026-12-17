@@ -19,6 +19,21 @@ test.describe('Contact', () => {
     expect(new URL(href!).searchParams.get('subject')).toBeTruthy();
   });
 
+  test('hero offers e-mail next to the social icons', async ({ portfolio }) => {
+    await expect(portfolio.socialIcons.filter({ has: portfolio.socialIcons.page().getByAltText('Email icon') })).toHaveAttribute('href', `mailto:${owner.email}`);
+  });
+
+  test('"Copy" puts the e-mail address on the clipboard', async ({ page, portfolio, browserName }) => {
+    if (browserName === 'chromium') await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+    const copy = portfolio.contactSection.getByRole('button', { name: 'Copy email address' });
+
+    await copy.click();
+
+    // Where the clipboard is blocked, the page selects the address and tells the user to press Ctrl+C.
+    await expect(page.getByRole('status')).toHaveText(/copied|Ctrl\+C/);
+    if (browserName === 'chromium') expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(owner.email);
+  });
+
   test('phone links dial the same number', async ({ page, portfolio: _ }) => {
     const numbers = await page.locator('a[href^="tel:"]').evaluateAll((links) => links.map((a) => a.getAttribute('href')));
 
