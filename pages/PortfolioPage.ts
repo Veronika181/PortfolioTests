@@ -18,7 +18,6 @@ export class PortfolioPage {
 
   readonly aboutSection: Locator;
   readonly approach: Locator;
-  readonly stories: Locator;
   readonly educationItems: Locator;
   readonly jobsSection: Locator;
   readonly jobItems: Locator;
@@ -41,7 +40,6 @@ export class PortfolioPage {
 
     this.aboutSection = page.locator('#about');
     this.approach = page.locator('#approach');
-    this.stories = page.locator('#stories .story');
     this.educationItems = page.locator('#education .education__item');
     this.jobsSection = page.locator('#jobs');
     this.jobItems = this.jobsSection.locator('.jobs__item');
@@ -63,10 +61,6 @@ export class PortfolioPage {
 
   sectionTitle(id: string): Locator {
     return this.section(id).locator('.section__title');
-  }
-
-  story(question: string): Locator {
-    return this.stories.filter({ has: this.page.getByRole('heading', { name: question, exact: true }) });
   }
 
   projectCategory(name: string): Locator {

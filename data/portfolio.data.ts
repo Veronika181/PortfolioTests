@@ -15,7 +15,6 @@ export const navigation = [
   { label: 'About', sectionId: 'about', heading: /About\s+Me/ },
   { label: 'Work Experience', sectionId: 'jobs', heading: /Work\s+Experience/ },
   { label: 'Skills', sectionId: 'skills', heading: /Skills/ },
-  { label: 'Testing Stories', sectionId: 'stories', heading: /Testing\s+Stories/ },
   { label: 'Selected Projects', sectionId: 'projects', heading: /Selected\s+Projects/ },
   { label: 'Contact', sectionId: 'contact', heading: /Contact\s+Me/ },
 ] as const;
@@ -40,15 +39,6 @@ export const projectCategories = ['Test Automation', 'API Testing & Tools', 'Web
 
 /** Courses listed in the Education section. */
 export const education = ['Czechitas – Digital Academy: Software Testing', 'PyLadies Ostrava'] as const;
-
-/** Testing stories: each one links to the code that proves it. */
-export const testingStories = [
-  { question: 'Does this website still work this morning?', repository: 'https://github.com/Veronika181/PortfolioTests' },
-  { question: 'Does an instant payment of 100,000.01 EUR really get rejected?', repository: 'https://github.com/Veronika181/payment-api-tests' },
-  { question: 'Do the English pages speak English to a screen reader?', repository: 'https://github.com/Veronika181/manual-testing-edalnice' },
-  { question: 'Can one car pay twice for the same days?', repository: 'https://github.com/Veronika181/manual-testing-edalnice' },
-  { question: 'How do you test an answer that is never the same twice?', repository: 'https://github.com/Veronika181/claude-test-assistant' },
-] as const;
 
 export const socialLinks = {
   linkedin: /linkedin\.com\/in\/veronika-ondrusova/,

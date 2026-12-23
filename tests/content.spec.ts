@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures/test';
-import { jobs, owner, projectCategories, skills, testingStories, education } from '../data/portfolio.data';
+import { jobs, owner, projectCategories, skills, education } from '../data/portfolio.data';
 
 test.describe('Content', () => {
   test('CV downloads as a PDF', async ({ page, portfolio, browserName, isMobile }) => {
@@ -52,15 +52,6 @@ test.describe('Content', () => {
     }
   });
 
-  test('every testing story links to the code that proves it', async ({ portfolio }) => {
-    await expect(portfolio.stories).toHaveCount(testingStories.length);
-    for (const story of testingStories) {
-      const card = portfolio.story(story.question);
-      await expect.soft(card, story.question).toBeVisible();
-      await expect.soft(card.locator(`a[href^="${story.repository}"]`).first()).toBeVisible();
-    }
-  });
-
   test('education lists the testing and programming courses', async ({ portfolio }) => {
     await expect(portfolio.educationItems).toHaveCount(education.length);
     for (const course of education) {
@@ -69,7 +60,7 @@ test.describe('Content', () => {
   });
 
   test('links that open a new tab say so to screen readers', async ({ page, portfolio }) => {
-    const links = page.locator('#projects a[target="_blank"], #stories a[target="_blank"]');
+    const links = page.locator('#projects a[target="_blank"]');
     expect(await links.count()).toBeGreaterThan(0);
     for (const label of await links.evaluateAll((els) => els.map((el) => el.getAttribute('aria-label') ?? ''))) {
       expect.soft(label).toMatch(/ – .+ \(opens in a new tab\)$/);
