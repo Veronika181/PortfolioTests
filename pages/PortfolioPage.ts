@@ -34,7 +34,7 @@ export class PortfolioPage {
     this.heading = page.getByRole('heading', { level: 1 });
     this.heroText = page.locator('#homeText');
     this.profileImage = page.locator('.home__image');
-    this.hireMeButton = page.getByRole('link', { name: 'Hire Me for QA' });
+    this.hireMeButton = page.getByRole('link', { name: 'Contact Me' });
     this.downloadCvButton = page.locator('.home__actions a[download]');
     this.socialIcons = page.locator('.social-icons a');
 

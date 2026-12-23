@@ -47,7 +47,7 @@ test.describe('Contact', () => {
     await expect(portfolio.contactSection.getByRole('link', { name: 'Message on LinkedIn' })).toHaveAttribute('href', socialLinks.linkedin);
   });
 
-  test('"Hire Me for QA" scrolls to the contact section', async ({ page, portfolio }) => {
+  test('"Contact Me" scrolls to the contact section', async ({ page, portfolio }) => {
     await portfolio.hireMeButton.click();
 
     await expect(page).toHaveURL(/#contact$/);

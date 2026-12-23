@@ -67,3 +67,16 @@ export const seo = {
 
 /** Hosts that block automated requests (return 999/403 to bots) – their links are checked by format only. */
 export const botProtectedHosts = ['linkedin.com', 'postman.com', 'czechitas.cz'] as const;
+
+/** Czech version of the page. */
+export const czech = {
+  path: 'cs/',
+  canonical: 'https://veronika181.github.io/cs/',
+  cvFile: 'CV-Veronika-Ondrusova-CZ.pdf',
+  sections: { about: 'O mně', jobs: 'Pracovní zkušenosti', skills: 'Dovednosti', projects: 'Vybrané projekty', contact: 'Kontakt' },
+  jobs: [
+    'QA Engineer – O2 IT Services',
+    'QA Engineer – Creditas Bank',
+    'Specialistka GIS / pozemkových úprav – Státní pozemkový úřad',
+  ],
+} as const;
