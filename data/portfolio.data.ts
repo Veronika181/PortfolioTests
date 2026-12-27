@@ -47,7 +47,7 @@ export const socialLinks = {
 
 /** GitHub repositories the portfolio links to – checked to make sure none of them is deleted or private. */
 export const linkedRepositories = [
-  'AutomationTesting_OwnProject',
+  'selenium-python-edalnice',
   'Playwright_project',
   '--Calorie-calculator-app--',
   'Weather-app',
